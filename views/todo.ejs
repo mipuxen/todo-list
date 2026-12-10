@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/main.css" />
+    <title>Todo List</title>
+  </head>
+  <body>
+    <div class="todo-container">
+      <h1>TEAM A12</h1>
+
+      <form class="todo-form" id="todo-form">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            class="todo-input"
+            id="todo-input"
+            placeholder="Введите задачу..."
+            autocomplete="off"
+            required />
+          <button type="submit" class="add-btn">Add new plan</button>
+        </div>
+      </form>
+
+      <ul class="todo-list" id="todo-list">
+        <li class="todo-item">
+          <span class="todo-text">Learning NodeJS</span>
+          <div class="todo-actions">
+            <button type="button" class="edit-btn">Edit a plan</button>
+            <button type="button" class="delete-btn">Delete a plan</button>
+          </div>
+        </li>
+      </ul>
+
+      <div class="todo-footer">
+        <button type="button" class="clear-all-btn" id="clear-all-btn">
+          Delete All
+        </button>
+      </div>
+    </div>
+    <!--  -->
+    <script src="/browser.js"></script>
+  </body>
+</html>

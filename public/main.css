@@ -1,0 +1,248 @@
+.todo-container,
+.todo-container * {
+  box-sizing: border-box;
+}
+
+.todo-container {
+  --text: #f4f3ff;
+  --muted: #b4b5cf;
+  --accent: #b4a7ff;
+  --border: #383a57;
+
+  width: min(43rem, calc(100% - 2rem));
+  margin: clamp(1.5rem, 6vw, 4rem) auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top left, #30305e 0%, transparent 58%), #151628;
+  box-shadow: 0 20px 55px #14142f40;
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.todo-container h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.65rem, 4vw, 2.4rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.todo-container .input-wrapper {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.todo-container .todo-input,
+.todo-container button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  font: inherit;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.todo-container .todo-input {
+  flex: 1;
+  min-width: 0;
+  border-color: var(--border);
+  background: #111222;
+  color: var(--text);
+}
+
+.todo-container .todo-input::placeholder {
+  color: var(--muted);
+}
+
+.todo-container .todo-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px #b4a7ff26;
+}
+
+.todo-container button {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.todo-container button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.todo-container button:active {
+  transform: translateY(1px);
+}
+
+.todo-container .add-btn {
+  background: var(--accent);
+  color: #21163e;
+  box-shadow: 0 4px 16px #b4a7ff38;
+}
+
+.todo-container .add-btn:hover {
+  background: #cec5ff;
+  box-shadow: 0 6px 20px #b4a7ff59;
+}
+
+.todo-container .todo-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-container .todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #202139;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.todo-container .todo-item:hover,
+.todo-container .todo-item:focus-within {
+  border-color: #69618f;
+  background: #272943;
+}
+
+.todo-container .todo-text {
+  min-width: 0;
+  padding-inline: 0.25rem;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.todo-container .todo-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.4rem;
+}
+
+.todo-container .edit-btn {
+  background: #353354;
+  color: #e1d9ff;
+}
+
+.todo-container .edit-btn:hover {
+  background: #494473;
+}
+
+.todo-container .delete-btn,
+.todo-container .clear-all-btn {
+  color: #ffb5c3;
+}
+
+.todo-container .delete-btn {
+  background: #3b2437;
+}
+
+.todo-container .delete-btn:hover,
+.todo-container .clear-all-btn:hover {
+  background: #552d46;
+}
+
+.todo-container .todo-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.todo-container .clear-all-btn {
+  border-color: #684052;
+  background: transparent;
+}
+
+@media (max-width: 480px) {
+  .todo-container .input-wrapper,
+  .todo-container .todo-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .todo-container .todo-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-container .todo-input,
+  .todo-container .todo-item,
+  .todo-container button {
+    transition: none;
+  }
+
+  .todo-container button:active {
+    transform: none;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flow-root;
+  isolation: isolate;
+  background: radial-gradient(ellipse at bottom right, #202a3d, #131522 72%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom right,
+    transparent 40%,
+    rgba(90, 116, 139, 0.04) 44%,
+    rgba(75, 92, 107, 0.14) 49%,
+    rgba(64, 83, 99, 0.04) 53%,
+    rgba(51, 63, 73, 0.08) 56%,
+    transparent 62%
+  );
+  background-size: 240% 240%;
+  background-repeat: no-repeat;
+  animation: todo-water-glow 4s linear infinite;
+}
+
+@keyframes todo-water-glow {
+  from {
+    background-position: 0% 0%;
+    opacity: 0;
+  }
+
+  20%,
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    background-position: 100% 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    background-position: 50% 50%;
+    opacity: 0.5;
+  }
+}

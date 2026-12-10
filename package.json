@@ -1,0 +1,30 @@
+{
+  "name": "mit-a12-todo",
+  "version": "1.0.0",
+  "description": "MIT TEAM PROJECT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/romadev-uz/todo-list.git"
+  },
+  "author": "MIT A12",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/romadev-uz/todo-list/issues"
+  },
+  "homepage": "https://github.com/romadev-uz/todo-list#readme",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "moment": "^2.31.0",
+    "mongodb": "^7.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
